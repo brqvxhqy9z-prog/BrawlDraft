@@ -70,6 +70,11 @@ jobs:
           # -target вместо -scheme: в репозитории нет общих схем, а цель
           # BrawlDraft тянет за собой оба расширения как зависимости и
           # копирует их в PlugIns через свою фазу Embed App Extensions.
+          # Диагностика в конце шага: полный лог xcodebuild длинный, и хвост
+          # в веб-интерфейсе показывает только его конец. Поэтому ошибки
+          # выводим повторно последним действием.
+          LOG="$RUNNER_TEMP/xcodebuild.log"
+          rc=0
           xcodebuild build \
             -project "$PROJECT" \
             -target "$SCHEME_TARGET" \
@@ -83,8 +88,21 @@ jobs:
             EXPANDED_CODE_SIGN_IDENTITY="" \
             DEVELOPMENT_TEAM="" \
             PROVISIONING_PROFILE_SPECIFIER="" \
-            ENABLE_BITCODE=NO
+            ENABLE_BITCODE=NO \
+            > "$LOG" 2>&1 || rc=$?
 
+          if [ "$rc" -ne 0 ]; then
+            echo "::error::xcodebuild exited with $rc"
+            echo "===== errors ====="
+            grep -n -E "error:|fatal error:" "$LOG" | head -n 60 || true
+            echo "===== failed commands ====="
+            sed -n '/The following build commands failed/,/^$/p' "$LOG" | head -n 40 || true
+            echo "===== log tail ====="
+            tail -n 60 "$LOG" || true
+            exit "$rc"
+          fi
+
+          echo "Build succeeded"
           echo "$SYMROOT" > "$RUNNER_TEMP/symroot.path"
 
       - name: Verify the extensions are embedded
