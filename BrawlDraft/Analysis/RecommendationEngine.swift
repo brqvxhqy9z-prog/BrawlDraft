@@ -39,52 +39,64 @@ struct RecommendationEngine {
     func pickSuggestions(for state: DraftState, limit: Int = 5) -> [Recommendation] {
         let taken = state.takenNames
         let map = state.battleMap
-        let enemyRoles = state.enemyTeam.flatMap(\.roles)
-        let ownRoles = state.ourTeam.flatMap(\.roles)
+        let ownTeam = state.ourTeam
+        let enemyTeam = state.enemyTeam
+        let ownRoles = ownTeam.flatMap(\.roles)
+        let enemyRoles = enemyTeam.flatMap(\.roles)
 
-        return BrawlerCatalog.all
-            .filter { !taken.contains($0.name) }
-            .map { brawler in
-                evaluatePick(
-                    brawler,
-                    mode: state.mode,
-                    map: map,
-                    ownTeam: state.ourTeam,
-                    enemyTeam: state.enemyTeam,
-                    ownRoles: ownRoles,
-                    enemyRoles: enemyRoles
-                )
-            }
-            .sorted { lhs, rhs in
-                lhs.score == rhs.score ? lhs.name < rhs.name : lhs.score > rhs.score
-            }
-            .prefix(limit)
-            .map { $0 }
+        // Разложено по шагам намеренно: одной цепочкой filter/map/sorted
+        // компилятор не выводит типы за разумное время.
+        var results: [Recommendation] = []
+        results.reserveCapacity(BrawlerCatalog.all.count)
+        for brawler in BrawlerCatalog.all where !taken.contains(brawler.name) {
+            let item = evaluatePick(
+                brawler,
+                mode: state.mode,
+                map: map,
+                ownTeam: ownTeam,
+                enemyTeam: enemyTeam,
+                ownRoles: ownRoles,
+                enemyRoles: enemyRoles
+            )
+            results.append(item)
+        }
+        results.sort { lhs, rhs in
+            lhs.score == rhs.score ? lhs.name < rhs.name : lhs.score > rhs.score
+        }
+        if results.count > limit {
+            results.removeSubrange(limit..<results.count)
+        }
+        return results
     }
 
     func banSuggestions(for state: DraftState, limit: Int = 5) -> [Recommendation] {
         let taken = state.takenNames
         let map = state.battleMap
-        let ourRoles = state.ourTeam.flatMap(\.roles)
-        let enemyRoles = state.enemyTeam.flatMap(\.roles)
+        let ourTeam = state.ourTeam
+        let enemyTeam = state.enemyTeam
+        let ourRoles = ourTeam.flatMap(\.roles)
+        let enemyRoles = enemyTeam.flatMap(\.roles)
 
-        return BrawlerCatalog.all
-            .filter { !taken.contains($0.name) }
-            .map { brawler in
-                evaluateBan(
-                    brawler,
-                    mode: state.mode,
-                    map: map,
-                    ourRoles: ourRoles,
-                    enemyRoles: enemyRoles,
-                    enemyTeam: state.enemyTeam
-                )
-            }
-            .sorted { lhs, rhs in
-                lhs.score == rhs.score ? lhs.name < rhs.name : lhs.score > rhs.score
-            }
-            .prefix(limit)
-            .map { $0 }
+        var results: [Recommendation] = []
+        results.reserveCapacity(BrawlerCatalog.all.count)
+        for brawler in BrawlerCatalog.all where !taken.contains(brawler.name) {
+            let item = evaluateBan(
+                brawler,
+                mode: state.mode,
+                map: map,
+                ourRoles: ourRoles,
+                enemyRoles: enemyRoles,
+                enemyTeam: enemyTeam
+            )
+            results.append(item)
+        }
+        results.sort { lhs, rhs in
+            lhs.score == rhs.score ? lhs.name < rhs.name : lhs.score > rhs.score
+        }
+        if results.count > limit {
+            results.removeSubrange(limit..<results.count)
+        }
+        return results
     }
 
     /// Общая оценка одного бравлера против текущего драфта, 0...100.
