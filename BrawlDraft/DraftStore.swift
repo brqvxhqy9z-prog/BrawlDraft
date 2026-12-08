@@ -144,13 +144,21 @@ final class DraftStore {
     /// Применяет пики, распознанные расширением записи экрана.
     func applyDetectedPicks() {
         let reading = CaptureStore.load()
-        detectedPicks = reading.picks
-        for name in reading.picks where !draft.takenNames.contains(name) {
+        if !reading.picks.isEmpty {
+            detectedPicks = reading.picks
+        }
+        CaptureStore.save(CaptureReading(picks: [], updatedAt: .now))
+        applyDetected()
+    }
+
+    /// Раскладывает распознанные имена по свободным слотам драфта.
+    func applyDetected() {
+        let names = detectedPicks
+        detectedPicks = []
+        for name in names where !draft.takenNames.contains(name) {
             guard let slot = draft.nextSlot else { break }
             draft.place(name, in: slot, at: draft.count(for: slot))
         }
-        CaptureStore.save(CaptureReading(picks: [], updatedAt: .now))
-        detectedPicks = []
         persistDraft()
         syncActivity()
     }
