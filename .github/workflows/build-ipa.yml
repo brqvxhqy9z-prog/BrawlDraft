@@ -26,7 +26,7 @@ on:
       - main
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: ipa-${{ github.ref }}
@@ -165,14 +165,39 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      - name: Publish IPA as a release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="ipa-latest"
+          IPA="$RUNNER_TEMP/BrawlDraft.ipa"
+
+          # Один постоянный релиз вместо папки артефактов: на телефоне
+          # ссылка на BrawlDraft.ipa скачивается одним файлом, без zip
+          # и без распаковки. Каждый прогон заменяет файл в нём.
+          if ! gh release view "$TAG" > /dev/null 2>&1; then
+            gh release create "$TAG" \
+              --title "BrawlDraft.ipa" \
+              --notes "Unsigned build. SideStore signs it on device." \
+              --latest
+          fi
+          gh release upload "$TAG" "$IPA" --clobber
+
+          URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/BrawlDraft.ipa"
+          echo "IPA: $URL"
+          echo "IPA_URL=$URL" >> "$GITHUB_ENV"
+
       - name: Summary
         run: |
           {
             echo "### BrawlDraft.ipa is ready"
             echo ""
+            echo "Download: $IPA_URL"
+            echo ""
             echo "- Configuration: \`$CONFIGURATION\`"
             echo "- Signing: disabled (SideStore signs it on device)"
             echo "- App: \`BrawlDraft.app\` with \`DraftWidget.appex\` and \`ScreenCapture.appex\`"
             echo ""
-            echo "Download the artifact, then in SideStore: **+** → pick the IPA → install."
+            echo "Open SideStore → **+** → the downloaded \`BrawlDraft.ipa\`."
           } >> "$GITHUB_STEP_SUMMARY"
