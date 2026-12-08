@@ -6,6 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		0966F621A8779349C62EA1F8 /* DraftWidget.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = C07483DB84C6CB8110C1F763 /* DraftWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		2C0CFE287EAAB78336BB7660 /* DraftWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2345FEEEBD04CA5881780840 /* DraftWidget.swift */; };
+		A3D50D3C72AEE509CF61F869 /* ScreenCapture.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 69F134A46CFED4BC1B65116D /* ScreenCapture.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B1F9905718BE02D01786E283 /* SampleHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 479630DB4A322629BE028055 /* SampleHandler.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		0A0000000000000000000021 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -21,16 +28,54 @@
 			remoteGlobalIDString = 0A0000000000000000000006;
 			remoteInfo = BrawlDraft;
 		};
+		20B54BA0C9F95C8DE601D51E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0A0000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CC5ABD88B35321E1C127956C;
+			remoteInfo = ScreenCapture;
+		};
+		ABAC5BC594FEC9BADA71C617 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0A0000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2FA30B01A7542CD5B6EEEC7D;
+			remoteInfo = DraftWidget;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		F540E416F4AD616EF022FB33 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				0966F621A8779349C62EA1F8 /* DraftWidget.appex in Embed App Extensions */,
+				A3D50D3C72AEE509CF61F869 /* ScreenCapture.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		0A0000000000000000000003 /* BrawlDraft.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BrawlDraft.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0A0000000000000000000023 /* BrawlDraftTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BrawlDraftTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		0A0000000000000000000033 /* BrawlDraftUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BrawlDraftUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		2345FEEEBD04CA5881780840 /* DraftWidget.swift */ = {isa = PBXFileReference; explicitFileType = sourcecode.swift; lastKnownFileType = sourcecode.swift; name = DraftWidget.swift; path = DraftWidget.swift; sourceTree = "<group>"; };
+		35F7BD6FF1DBAD34CC8AB3F3 /* BrawlDraft.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = BrawlDraft.entitlements; path = BrawlDraft/BrawlDraft.entitlements; sourceTree = "<group>"; };
+		479630DB4A322629BE028055 /* SampleHandler.swift */ = {isa = PBXFileReference; explicitFileType = sourcecode.swift; lastKnownFileType = sourcecode.swift; name = SampleHandler.swift; path = SampleHandler.swift; sourceTree = "<group>"; };
+		69F134A46CFED4BC1B65116D /* ScreenCapture.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; name = ScreenCapture.appex; path = ScreenCapture.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		912422CCE27EA755D890A9B9 /* Info.plist */ = {isa = PBXFileReference; explicitFileType = text.plist; lastKnownFileType = text.plist.xml; name = Info.plist; path = Info.plist; sourceTree = "<group>"; };
+		9907A2521C964D4251AFFFDF /* ScreenCapture.entitlements */ = {isa = PBXFileReference; explicitFileType = text.plist.entitlements; lastKnownFileType = text.plist.entitlements; name = ScreenCapture.entitlements; path = ScreenCapture.entitlements; sourceTree = "<group>"; };
+		B4F89A296790EB74782E3062 /* Info.plist */ = {isa = PBXFileReference; explicitFileType = text.plist; lastKnownFileType = text.plist.xml; name = Info.plist; path = Info.plist; sourceTree = "<group>"; };
+		C07483DB84C6CB8110C1F763 /* DraftWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; name = DraftWidget.appex; path = DraftWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E9F9E61B57D76D0FCDA864B4 /* DraftWidget.entitlements */ = {isa = PBXFileReference; explicitFileType = text.plist.entitlements; lastKnownFileType = text.plist.entitlements; name = DraftWidget.entitlements; path = DraftWidget.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		0A0000000000000000000011 /* Exceptions for "BrawlDraft" folder in "BrawlDraft" target */ = {
+		0A0000000000000000000011 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
@@ -43,7 +88,7 @@
 		0A0000000000000000000005 /* BrawlDraft */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				0A0000000000000000000011 /* Exceptions for "BrawlDraft" folder in "BrawlDraft" target */,
+				0A0000000000000000000011 /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
 			);
 			path = BrawlDraft;
 			sourceTree = "<group>";
@@ -82,6 +127,20 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		15FCC49716E3C0DC2CB70DF1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CDB0A69385E625ECC22404BE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -92,6 +151,9 @@
 				0A0000000000000000000025 /* BrawlDraftTests */,
 				0A0000000000000000000035 /* BrawlDraftUITests */,
 				0A0000000000000000000004 /* Products */,
+				98B86CC0A44C88DD338A5506 /* DraftWidget */,
+				35F7BD6FF1DBAD34CC8AB3F3 /* BrawlDraft.entitlements */,
+				CA5A547F67C2A98C9CDBC738 /* ScreenCapture */,
 			);
 			sourceTree = "<group>";
 		};
@@ -101,8 +163,32 @@
 				0A0000000000000000000003 /* BrawlDraft.app */,
 				0A0000000000000000000023 /* BrawlDraftTests.xctest */,
 				0A0000000000000000000033 /* BrawlDraftUITests.xctest */,
+				C07483DB84C6CB8110C1F763 /* DraftWidget.appex */,
+				69F134A46CFED4BC1B65116D /* ScreenCapture.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		98B86CC0A44C88DD338A5506 /* DraftWidget */ = {
+			isa = PBXGroup;
+			children = (
+				2345FEEEBD04CA5881780840 /* DraftWidget.swift */,
+				912422CCE27EA755D890A9B9 /* Info.plist */,
+				E9F9E61B57D76D0FCDA864B4 /* DraftWidget.entitlements */,
+			);
+			name = DraftWidget;
+			path = DraftWidget;
+			sourceTree = "<group>";
+		};
+		CA5A547F67C2A98C9CDBC738 /* ScreenCapture */ = {
+			isa = PBXGroup;
+			children = (
+				479630DB4A322629BE028055 /* SampleHandler.swift */,
+				B4F89A296790EB74782E3062 /* Info.plist */,
+				9907A2521C964D4251AFFFDF /* ScreenCapture.entitlements */,
+			);
+			name = ScreenCapture;
+			path = ScreenCapture;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -115,10 +201,13 @@
 				0A0000000000000000000007 /* Sources */,
 				0A0000000000000000000008 /* Frameworks */,
 				0A0000000000000000000009 /* Resources */,
+				F540E416F4AD616EF022FB33 /* Embed App Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				E718E896B215836BDA03CB6E /* PBXTargetDependency */,
+				9092623FE78FC9496FFF5D03 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				0A0000000000000000000005 /* BrawlDraft */,
@@ -176,6 +265,44 @@
 			productReference = 0A0000000000000000000033 /* BrawlDraftUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		2FA30B01A7542CD5B6EEEC7D /* DraftWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 63FFA693388B0507FE83AD60 /* Build configuration list for PBXNativeTarget "DraftWidget" */;
+			buildPhases = (
+				DD885D7B17B0CCC42621A299 /* Sources */,
+				CDB0A69385E625ECC22404BE /* Frameworks */,
+				0EDE9847B41D960045AACA47 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DraftWidget;
+			packageProductDependencies = (
+			);
+			productName = DraftWidget;
+			productReference = C07483DB84C6CB8110C1F763 /* DraftWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		CC5ABD88B35321E1C127956C /* ScreenCapture */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 27E1E8620D87F2EAE5F67F7D /* Build configuration list for PBXNativeTarget "ScreenCapture" */;
+			buildPhases = (
+				5B9CE913BC7E8961F5418F8B /* Sources */,
+				15FCC49716E3C0DC2CB70DF1 /* Frameworks */,
+				5ED939D941F2D7019A45D014 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ScreenCapture;
+			packageProductDependencies = (
+			);
+			productName = ScreenCapture;
+			productReference = 69F134A46CFED4BC1B65116D /* ScreenCapture.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -216,6 +343,8 @@
 				0A0000000000000000000006 /* BrawlDraft */,
 				0A0000000000000000000026 /* BrawlDraftTests */,
 				0A0000000000000000000036 /* BrawlDraftUITests */,
+				2FA30B01A7542CD5B6EEEC7D /* DraftWidget */,
+				CC5ABD88B35321E1C127956C /* ScreenCapture */,
 			);
 		};
 /* End PBXProject section */
@@ -236,6 +365,20 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		0A0000000000000000000039 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0EDE9847B41D960045AACA47 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5ED939D941F2D7019A45D014 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -266,6 +409,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		5B9CE913BC7E8961F5418F8B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B1F9905718BE02D01786E283 /* SampleHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DD885D7B17B0CCC42621A299 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2C0CFE287EAAB78336BB7660 /* DraftWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -278,6 +437,18 @@
 			isa = PBXTargetDependency;
 			target = 0A0000000000000000000006 /* BrawlDraft */;
 			targetProxy = 0A0000000000000000000031 /* PBXContainerItemProxy */;
+		};
+		9092623FE78FC9496FFF5D03 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = ScreenCapture;
+			target = CC5ABD88B35321E1C127956C /* ScreenCapture */;
+			targetProxy = 20B54BA0C9F95C8DE601D51E /* PBXContainerItemProxy */;
+		};
+		E718E896B215836BDA03CB6E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = DraftWidget;
+			target = 2FA30B01A7542CD5B6EEEC7D /* DraftWidget */;
+			targetProxy = ABAC5BC594FEC9BADA71C617 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -406,6 +577,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = BrawlDraft/BrawlDraft.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
@@ -439,6 +611,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = BrawlDraft/BrawlDraft.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
@@ -537,6 +710,126 @@
 			};
 			name = Release;
 		};
+		1C29B4342D727154747AD372 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = DraftWidget/DraftWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_LANGUAGE = en;
+				EXECUTABLE_NAME = "$(PRODUCT_NAME)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DraftWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.organizationName.BrawlDraft.draftwidget;
+				PRODUCT_BUNDLE_PACKAGE_TYPE = "XPC!";
+				PRODUCT_MODULE_NAME = DraftWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		777ABC3A89732B64CF2C960D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = ScreenCapture/ScreenCapture.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_LANGUAGE = en;
+				EXECUTABLE_NAME = "$(PRODUCT_NAME)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ScreenCapture/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.organizationName.BrawlDraft.screencapture;
+				PRODUCT_BUNDLE_PACKAGE_TYPE = "XPC!";
+				PRODUCT_MODULE_NAME = ScreenCapture;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		93A8A6E7B13A830DC3508618 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = ScreenCapture/ScreenCapture.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_LANGUAGE = en;
+				EXECUTABLE_NAME = "$(PRODUCT_NAME)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ScreenCapture/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.organizationName.BrawlDraft.screencapture;
+				PRODUCT_BUNDLE_PACKAGE_TYPE = "XPC!";
+				PRODUCT_MODULE_NAME = ScreenCapture;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E399ADAC839191BF809B868A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = DraftWidget/DraftWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_LANGUAGE = en;
+				EXECUTABLE_NAME = "$(PRODUCT_NAME)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DraftWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.organizationName.BrawlDraft.draftwidget;
+				PRODUCT_BUNDLE_PACKAGE_TYPE = "XPC!";
+				PRODUCT_MODULE_NAME = DraftWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -572,6 +865,24 @@
 			buildConfigurations = (
 				0A000000000000000000003F /* Debug */,
 				0A0000000000000000000040 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		27E1E8620D87F2EAE5F67F7D /* Build configuration list for PBXNativeTarget "ScreenCapture" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				93A8A6E7B13A830DC3508618 /* Debug */,
+				777ABC3A89732B64CF2C960D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		63FFA693388B0507FE83AD60 /* Build configuration list for PBXNativeTarget "DraftWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1C29B4342D727154747AD372 /* Debug */,
+				E399ADAC839191BF809B868A /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

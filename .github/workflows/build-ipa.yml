@@ -1,0 +1,154 @@
+#
+# Unsigned IPA: собирает приложение вместе с расширениями (DraftWidget,
+# ScreenCapture) и кладёт в артефакт BrawlDraft.ipa, который SideStore
+# подписывает сам на устройстве.
+#
+# Подпись здесь отключена: CODE_SIGNING_ALLOWED=NO. Поэтому в IPA нет
+# entitlements, и App Group при подписи бесплатным Apple ID не запрашивается.
+# Цена этого: приложение, виджет и запись экрана пишут в свои контейнеры,
+# общий контейнер не работает (AppGroup.isShared == false).
+#
+
+name: Unsigned IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      configuration:
+        description: "Build configuration"
+        type: choice
+        options:
+          - Release
+          - Debug
+        default: Release
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # iOS 26 SDK нужен из-за IPHONEOS_DEPLOYMENT_TARGET = 26.0.
+    runs-on: macos-26
+    timeout-minutes: 45
+
+    env:
+      SCHEME_TARGET: BrawlDraft
+      PROJECT: BrawlDraft.xcodeproj
+      CONFIGURATION: ${{ inputs.configuration || 'Release' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select newest Xcode
+        run: |
+          set -euo pipefail
+          ls -d /Applications/Xcode*.app || true
+          newest="$(ls -d /Applications/Xcode*.app | sort -V | tail -n 1)"
+          if [ -z "$newest" ]; then
+            echo "::error::No Xcode installation found on the runner"
+            exit 1
+          fi
+          echo "Using $newest"
+          sudo xcode-select -s "$newest"
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Build app and extensions (unsigned)
+        run: |
+          set -euo pipefail
+          SYMROOT="$RUNNER_TEMP/symroot"
+          OBJROOT="$RUNNER_TEMP/objroot"
+
+          # -target вместо -scheme: в репозитории нет общих схем, а цель
+          # BrawlDraft тянет за собой оба расширения как зависимости и
+          # копирует их в PlugIns через свою фазу Embed App Extensions.
+          xcodebuild build \
+            -project "$PROJECT" \
+            -target "$SCHEME_TARGET" \
+            -configuration "$CONFIGURATION" \
+            -sdk iphoneos \
+            SYMROOT="$SYMROOT" \
+            OBJROOT="$OBJROOT" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            EXPANDED_CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            PROVISIONING_PROFILE_SPECIFIER="" \
+            ENABLE_BITCODE=NO
+
+          echo "$SYMROOT" > "$RUNNER_TEMP/symroot.path"
+
+      - name: Verify the extensions are embedded
+        run: |
+          set -euo pipefail
+          SYMROOT="$(cat "$RUNNER_TEMP/symroot.path")"
+          APP="$SYMROOT/$CONFIGURATION-iphoneos/BrawlDraft.app"
+
+          if [ ! -d "$APP" ]; then
+            echo "::error::App bundle not found at $APP"
+            find "$SYMROOT" -maxdepth 3 -name "*.app" -o -maxdepth 3 -name "*.appex" || true
+            exit 1
+          fi
+
+          for ext in DraftWidget ScreenCapture; do
+            if [ ! -d "$APP/PlugIns/$ext.appex" ]; then
+              echo "::error::$ext.appex is missing from the app bundle"
+              find "$APP" -maxdepth 3 || true
+              exit 1
+            fi
+            echo "$ext.appex: $(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/PlugIns/$ext.appex/Info.plist")"
+          done
+
+          /usr/libexec/PlistBuddy -c 'Print :NSSupportsLiveActivities' "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :NSExtension:NSExtensionPointIdentifier' "$APP/PlugIns/DraftWidget.appex/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :NSExtension:NSExtensionPointIdentifier' "$APP/PlugIns/ScreenCapture.appex/Info.plist"
+
+      - name: Package unsigned IPA
+        run: |
+          set -euo pipefail
+          SYMROOT="$(cat "$RUNNER_TEMP/symroot.path")"
+          APP="$SYMROOT/$CONFIGURATION-iphoneos/BrawlDraft.app"
+          STAGE="$RUNNER_TEMP/stage"
+
+          rm -rf "$STAGE"
+          mkdir -p "$STAGE/Payload"
+          ditto "$APP" "$STAGE/Payload/BrawlDraft.app"
+
+          # SideStore отказывается подписывать бандл с чужой подписью внутри.
+          find "$STAGE/Payload" -name "_CodeSignature" -type d -prune -exec rm -rf {} +
+          find "$STAGE/Payload" -name "embedded.mobileprovision" -type f -delete
+          find "$STAGE/Payload" -name "SC_Info" -type d -prune -exec rm -rf {} +
+
+          cd "$STAGE"
+          ditto -c -k --sequesterRsrc --keepParent Payload "$RUNNER_TEMP/BrawlDraft.ipa"
+          ls -lh "$RUNNER_TEMP/BrawlDraft.ipa"
+          unzip -l "$RUNNER_TEMP/BrawlDraft.ipa" | grep -E "PlugIns|Payload/BrawlDraft.app/$" || true
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: BrawlDraft-unsigned-${{ env.CONFIGURATION }}
+          path: ${{ runner.temp }}/BrawlDraft.ipa
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Summary
+        run: |
+          {
+            echo "### BrawlDraft.ipa is ready"
+            echo ""
+            echo "- Configuration: \`$CONFIGURATION\`"
+            echo "- Signing: disabled (SideStore signs it on device)"
+            echo "- App: \`BrawlDraft.app\` with \`DraftWidget.appex\` and \`ScreenCapture.appex\`"
+            echo ""
+            echo "Download the artifact, then in SideStore: **+** → pick the IPA → install."
+          } >> "$GITHUB_STEP_SUMMARY"
