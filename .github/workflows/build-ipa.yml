@@ -92,13 +92,19 @@ jobs:
             > "$LOG" 2>&1 || rc=$?
 
           if [ "$rc" -ne 0 ]; then
-            echo "::error::xcodebuild exited with $rc"
             echo "===== errors ====="
-            grep -n -E "error:|fatal error:" "$LOG" | head -n 60 || true
-            echo "===== failed commands ====="
-            sed -n '/The following build commands failed/,/^$/p' "$LOG" | head -n 40 || true
+            grep -E "error:|fatal error:" "$LOG" > "$RUNNER_TEMP/errors.txt" || true
+            cat "$RUNNER_TEMP/errors.txt" || true
+
+            # Аннотации: каждая строка с ошибкой становится отдельной
+            # аннотацией прогона, а они видны целиком там, где веб-лог
+            # обрезан.
+            head -n 12 "$RUNNER_TEMP/errors.txt" | while IFS= read -r line; do
+              echo "::error title=Swift error::$line"
+            done
+
             echo "===== log tail ====="
-            tail -n 60 "$LOG" || true
+            tail -n 40 "$LOG" || true
             exit "$rc"
           fi
 
